@@ -1,29 +1,50 @@
 # Apple Music Lite
 
-这个仓库采用 Windows 本地编写、GitHub macOS runner 编译、Sideloadly 安装的流程。
+这是一个 SwiftUI iPhone 应用，使用 Windows 本地编辑、GitHub Actions 的 macOS runner 编译，再用 Sideloadly 安装到已连接的 iPhone。
 
-## 当前验证包
+## 当前功能
 
-`ValidationApp` 只显示编译成功提示，用来验证 GitHub Actions 是否能完成 Xcode 编译、IPA 打包和 artifact 下载。
+- 使用当前设备的 Apple Music 账号读取资料库
+- 使用 MusicKit 搜索 Apple Music 曲目
+- 资料库随机打乱
+- 调用 Apple Music 系统播放器播放曲目
+- 添加 NAS 的 HTTP 或 HTTPS JSON 清单
+- 支持 NAS 基本认证
+- 下载 NAS 音频到应用的本地目录并播放
+- 通过 Apple Music API 重置“我喜欢”曲目
 
-工作流文件位于 `.github/workflows/build-validation.yml`。它会在 macOS runner 上执行 `xcodebuild`，生成未签名的 `BuildCheck-unsigned.ipa`。
+Apple Music 曲目受系统 DRM 保护，应用不能把它导出为普通音频文件。NAS 音频可以下载。
 
-## 验证步骤
+## NAS 清单
 
-1. 在 GitHub 新建一个仓库。
-2. 将本目录中的文件提交并推送到仓库。
-3. 打开仓库的 Actions 页面，选择 `Build validation IPA`。
-4. 点击 `Run workflow`，等待任务完成。
-5. 从任务底部的 artifact 下载 `build-check-ipa`。
-6. 解压得到 `BuildCheck-unsigned.ipa`，拖入 Sideloadly。
-7. 在 Sideloadly 中选择已经识别的 iPhone，填写 Apple ID 并开始安装。
+在 NAS 地址下放置 `apple-music.json`，例如：
 
-验证包不包含 Apple Music 功能，也不需要 MusicKit 权限。安装成功后，说明 Windows 本地编写、GitHub macOS 编译和 Sideloadly 安装这条链路可用。
+```json
+{
+  "tracks": [
+    {
+      "id": "1",
+      "title": "Song name",
+      "artist": "Artist name",
+      "album": "Album name",
+      "file": "music/song.m4a",
+      "artwork": "art/song.jpg",
+      "duration": 210
+    }
+  ]
+}
+```
 
-## 自动刷新
+`file` 和 `artwork` 支持相对地址，也支持完整 URL。NAS 账号密码保存到 iPhone 钥匙串。
 
-Sideloadly 的后台服务需要保持运行，iPhone 需要通过 USB 或 Wi-Fi 配对并被识别。普通 Apple ID 的签名通常只有约 7 天，后台服务会在到期前尝试重新签名和安装。
+## GitHub Actions
 
-## 重要限制
+工作流文件位于 `.github/workflows/build-validation.yml`。在 Actions 页面运行 `Build AppleMusicLite IPA`，完成后下载 `applemusiclite-ipa` artifact，解压得到 `AppleMusicLite-unsigned.ipa`，再拖入 Sideloadly。
 
-这个仓库目前只包含验证包。验证通过后再加入 Apple Music、NAS、下载和资料库排序功能。Apple Music 的 MusicKit capability 需要在 Xcode 的 App ID 和签名配置中启用，普通免费 Apple ID 可能无法使用全部 MusicKit 权限。
+当前工作流使用 `macos-15-intel`，因为仓库已经不再提供旧的 `macos-13` 标签。
+
+## 签名和自动刷新
+
+这个工程产出的是未签名 IPA。Sideloadly 在本机使用你的 Apple ID 重新签名并安装。普通免费 Apple ID 的签名通常约 7 天有效，Sideloadly 的 Wi-Fi 刷新服务需要保持运行，并且 iPhone 需要保持配对和可见。
+
+MusicKit 需要在 Apple Developer 的 App ID 中启用对应 capability。未配置 capability 时，应用仍然可以编译，但资料库和搜索授权可能在设备上失败。
