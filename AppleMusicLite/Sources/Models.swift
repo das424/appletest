@@ -109,3 +109,9 @@ struct DownloadedTrack: Identifiable, Codable, Hashable {
     let localURL: URL
     let date: Date
 }
+
+extension Track {
+    var displaySource: String {
+        source == .appleMusic ? "Apple Music" : "NAS"
+    }
+}
