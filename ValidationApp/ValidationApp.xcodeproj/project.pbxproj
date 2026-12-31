@@ -8,12 +8,22 @@
 
 /* Begin PBXBuildFile section */
 		A10000010000000000000001 /* ValidationApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000001 /* ValidationApp.swift */; };
+		A10000010000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000004 /* Models.swift */; };
+		A10000010000000000000003 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000005 /* Secrets.swift */; };
+		A10000010000000000000004 /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000006 /* Services.swift */; };
+		A10000010000000000000005 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000007 /* AppModel.swift */; };
+		A10000010000000000000006 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000020000000000000008 /* Views.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000020000000000000001 /* ValidationApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ValidationApp.swift; sourceTree = "<group>"; };
 		A10000020000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000020000000000000003 /* ValidationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ValidationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000020000000000000004 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A10000020000000000000005 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
+		A10000020000000000000006 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		A10000020000000000000007 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A10000020000000000000008 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,7 +60,21 @@
 			children = (
 				A10000040000000000000001,
 				A10000040000000000000002,
+				A10000040000000000000004,
 			);
+			sourceTree = "<group>";
+		};
+		A10000040000000000000004 /* AppleMusicLite Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A10000020000000000000004 /* Models.swift */,
+				A10000020000000000000005 /* Secrets.swift */,
+				A10000020000000000000006 /* Services.swift */,
+				A10000020000000000000007 /* AppModel.swift */,
+				A10000020000000000000008 /* Views.swift */,
+			);
+			name = "AppleMusicLite Sources";
+			path = "../AppleMusicLite/Sources";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -121,6 +145,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000010000000000000001 /* ValidationApp.swift in Sources */,
+				A10000010000000000000002 /* Models.swift in Sources */,
+				A10000010000000000000003 /* Secrets.swift in Sources */,
+				A10000010000000000000004 /* Services.swift in Sources */,
+				A10000010000000000000005 /* AppModel.swift in Sources */,
+				A10000010000000000000006 /* Views.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
