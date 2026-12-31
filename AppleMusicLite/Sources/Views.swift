@@ -162,7 +162,7 @@ struct DownloadsView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "waveform")
                         .font(.title3)
-                        .foregroundStyle(.accent)
+                        .foregroundStyle(Color.accentColor)
                     VStack(alignment: .leading) {
                         Text(item.title).lineLimit(1)
                         Text(item.artist).font(.caption).foregroundStyle(.secondary)
