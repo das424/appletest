@@ -1,10 +1,11 @@
-name: Build validation IPA
+name: Build AppleMusicLite IPA
 
 on:
   workflow_dispatch:
   push:
     paths:
       - "ValidationApp/**"
+      - "AppleMusicLite/**"
       - ".github/workflows/build-validation.yml"
 
 jobs:
@@ -33,14 +34,14 @@ jobs:
       - name: Package IPA
         run: |
           set -euo pipefail
-          rm -rf Payload BuildCheck-unsigned.ipa
+          rm -rf Payload AppleMusicLite-unsigned.ipa
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/ValidationApp.app Payload/
-          ditto -c -k --sequesterRsrc --keepParent Payload BuildCheck-unsigned.ipa
+          ditto -c -k --sequesterRsrc --keepParent Payload AppleMusicLite-unsigned.ipa
 
       - name: Upload unsigned IPA
         uses: actions/upload-artifact@v4
         with:
-          name: build-check-ipa
-          path: BuildCheck-unsigned.ipa
+          name: applemusiclite-ipa
+          path: AppleMusicLite-unsigned.ipa
           if-no-files-found: error
